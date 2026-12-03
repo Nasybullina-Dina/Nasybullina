@@ -163,7 +163,9 @@ void Game(Queue<std::string> words, int len_word) {
     render.keyboard();
     while (attempt != total_number_of_attempts) {
         std::cin >> my_word;
+        if (my_word == "finish") { std::cout << "\033[2J\033[1;1H"; return;}
         std::cout << std::flush << "\r";
+        // здесь нужно подправить, чтобы вместо my_word начало выводиться render.not_guess
         Game_state game_state(secret_word, my_word);
         if (my_word == secret_word) {
             render.win();
