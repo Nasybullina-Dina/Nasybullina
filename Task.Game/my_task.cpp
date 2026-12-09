@@ -235,6 +235,7 @@ void Game(Queue<Attempt>& words, std::string Keyboard, int len) {
                 else {
                     D_array<int> check_arr = game_state.check();
                     std::cout << "\r";
+                    // не перемещается в начало строки
                     render.not_guess(check_arr, my);
                     render.new_str();
                     render.update_keyboard(check_arr, my, keyboard);
