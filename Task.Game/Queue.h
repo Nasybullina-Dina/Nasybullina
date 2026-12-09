@@ -1,0 +1,97 @@
+template <class T>
+class Queue {
+private:
+    struct Node {
+        T data;
+        struct Node *next;
+    };  
+    Node *beg;
+    Node *end;
+public:
+    Queue(): beg(nullptr), end(nullptr) {} 
+    ~Queue() { clear();}
+    Queue(Queue<T> &b): beg(nullptr), end(nullptr) {
+        Node *tmp = b.beg;
+        while (tmp != nullptr) {
+            push(tmp->data);
+            tmp = tmp->next;
+        }
+    }
+    Queue& operator=(Queue<T> &b) {
+        if (this == &b) { return *this;}
+        clear();
+        Node *tmp = b.beg;
+        while (tmp != nullptr) {
+            push(tmp->data);
+            tmp = tmp->next;
+        }   
+        return *this;
+    }
+    int size() {
+        int count = 0;
+        Node *tmp = beg;
+        while (tmp != nullptr) {
+            count++;
+            tmp = tmp -> next;
+        }
+        return count;
+    }
+    bool isEmpty() {
+        return beg == nullptr;
+    }
+    void push(T val) {
+        Node *new_node = new Node;
+        new_node -> data = val;
+        new_node -> next =  nullptr;
+        if (end != nullptr) {
+            end -> next = new_node;
+            end = new_node;
+            return;
+        }
+        beg = end = new_node;
+    }
+    void push_arr(T *arr, int N) {
+        int i;
+        for (i=0; i<N; i++) {
+            push(arr[i]);
+        }
+    }
+    T pop() {
+        if (beg == nullptr) {
+            throw empty();
+        }
+        Node *tmp = beg;
+        T value = tmp->data;
+        beg = beg ->next;
+        if (beg == nullptr) {
+            end = nullptr;
+        }
+        delete tmp;
+        return value;
+    }
+    T peek() {
+        if (beg == nullptr) {
+            throw empty();
+        }
+        return beg->data;
+    }
+    void print() {
+        if (beg == nullptr) {
+            throw empty();
+        }
+        Node *tmp = beg;
+        while (tmp != nullptr) {
+            std::cout << tmp->data << " ";
+            tmp = tmp->next;
+        }
+        std::cout << std::endl;
+    }
+    void clear() {
+        while (beg != nullptr) {
+            Node *tmp = beg;
+            beg = beg -> next;
+            delete tmp;
+        }
+        end = nullptr;
+    }
+};
