@@ -214,7 +214,7 @@ public:
         return answer == "Yes" || answer == "yes";
     }
     void title(int n, int total, std::string message) override {
-        std::cout << "Let`s go! The length of the word is " << n << ". The total number of chances = " << total << "\n";
+        std::cout << "Let`s go! The length of the word is " << n << ". \nThe total number of chances = " << total << "\n";
         if (message!="") {
             hints(message);
         }
@@ -237,7 +237,7 @@ public:
         My_Terminal_Render(h_k, w_k, alp) {}
     ~Terminal_Render_History() = default;
     void title(int n, int total, std::string message) override {
-        std::cout << "Let`s go! The length of the year is " << n << ". The total number of chances = " << total << "\n";
+        std::cout << "Let`s go! The length of the year is " << n << ". \nThe total number of chances = " << total << "\n";
         if (message!="") {
             hints(message);
         }
@@ -269,6 +269,7 @@ void Game(Queue<Attempt>& q, Associative_array<char, int>& keyboard, int len, Qu
         render.clear_and_shift();
         render.title(len, total_number_of_chances, hint);
         if (!hints.isEmpty()) { total_number_of_chances++;}
+        chance++; total_number_of_chances++;
         render.new_str();
         render.print_keyboard();
         render.in_necessary_place(chance);
