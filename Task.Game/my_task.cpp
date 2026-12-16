@@ -184,6 +184,9 @@ public:
     void keyboard_all() {
         keyboard.all(-1);
     }
+    void answer(T& secret) {
+        std::cout << "Answer: " << secret.get() << std::endl;
+    }
 
     virtual void win() = 0;
     virtual void fail() = 0;
@@ -214,7 +217,7 @@ public:
         return answer == "Yes" || answer == "yes";
     }
     void title(int n, int total, std::string message) override {
-        std::cout << "Let`s go! The number of digits is " << n << ". \nThe total number of chances = " << total << "\n";
+        std::cout << "Let`s go! The length of the word is " << n << ". \nThe total number of chances = " << total << "\n";
         if (message!="") {
             hints(message);
         }
@@ -237,7 +240,7 @@ public:
         My_Terminal_Render(h_k, w_k, alp) {}
     ~Terminal_Render_History() = default;
     void title(int n, int total, std::string message) override {
-        std::cout << "Let`s go! The length of the year is " << n << ". \nThe total number of chances = " << total << "\n";
+        std::cout << "Let`s go! The number of digits is " << n << ". \nThe total number of chances = " << total << "\n";
         if (message!="") {
             hints(message);
         }
@@ -259,7 +262,7 @@ void Game(Queue<Attempt>& q, Associative_array<char, int>& keyboard, int len, Qu
     while (again && !q.isEmpty() && !finish) {
         Attempt secret = q.pop();
         Attempt my;
-        int chance = 0, total_number_of_chances = 6;
+        int chance = 0, total_number_of_chances = 5;
 
         std::string hint = "";
         if (!hints.isEmpty()) {
@@ -303,6 +306,7 @@ void Game(Queue<Attempt>& q, Associative_array<char, int>& keyboard, int len, Qu
         if (!Win && !finish) {
             render.clear_and_shift();
             render.fail();
+            render.answer(secret);
             sleep(sec);
         }
         if (!finish) {
