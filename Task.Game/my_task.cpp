@@ -211,10 +211,23 @@ public:
     }
     bool new_game_yes_or_no() override {
         std::cout << "Do you want to play again?\nProvide an answer in the form of Yes/yes or No/no\n";
-        std::string answer;
-        std::cin >> answer; 
-        std::cout << "\n";
-        return answer == "Yes" || answer == "yes";
+        bool f = false, flag;
+        while (!f) {
+            std::string answer;
+            std::cin >> answer; 
+            if (answer == "Yes" || answer == "yes") {
+                f = true; 
+                flag = true;
+            }
+            else if (answer == "No" || answer == "no"){
+                f = true;
+                flag = false;
+            }    
+            else {
+                std::cout << "Provide an answer in the form of Yes/yes or No/no\n";
+            }
+        }
+        return flag;
     }
     void title(int n, int total, std::string message) override {
         std::cout << "Let`s go! The length of the word is " << n << ". \nThe total number of chances = " << total << "\n";
