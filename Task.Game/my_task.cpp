@@ -214,7 +214,7 @@ public:
         return answer == "Yes" || answer == "yes";
     }
     void title(int n, int total, std::string message) override {
-        std::cout << "Let`s go! The length of the word is " << n << ". \nThe total number of chances = " << total << "\n";
+        std::cout << "Let`s go! The number of digits is " << n << ". \nThe total number of chances = " << total << "\n";
         if (message!="") {
             hints(message);
         }
